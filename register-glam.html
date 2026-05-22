@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลงทะเบียนลูกค้าใหม่ | Glam Studio Hair Salon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700;800&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #1a1a2e;
+  --accent: #9333ea;
+  --accent2: #f0abfc;
+  --light: #f9f5ff;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --border: #e2d9f3;
+  --card: #ffffff;
+  --success: #059669;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: #0f0f1a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 0 40px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(147,51,234,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(245,166,35,0.15) 0%, transparent 60%),
+    linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Decorative lines */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.015) 0px,
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Shop Hero Photo */
+.shop-hero {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.shop-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+
+.shop-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15,15,26,0.3) 0%,
+    rgba(15,15,26,0.6) 60%,
+    rgba(15,15,26,1) 100%
+  );
+}
+
+/* Header */
+.header {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  padding: 16px 20px 0;
+  text-align: center;
+  max-width: 520px;
+  margin: -40px auto 0;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(147,51,234,0.15);
+  border: 1px solid rgba(147,51,234,0.3);
+  border-radius: 100px;
+  padding: 6px 16px 6px 10px;
+  margin-bottom: 20px;
+  animation: fadeDown 0.5s ease both;
+}
+
+.brand-dot {
+  width: 8px; height: 8px;
+  background: #9333ea;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.brand-badge span {
+  color: #9333ea;
+  font-family: 'Kanit', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  font-family: 'Kanit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: 8px;
+  animation: fadeDown 0.5s 0.1s ease both;
+}
+
+.header h1 em {
+  font-style: normal;
+  color: #9333ea;
+}
+
+.header p {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.95rem;
+  animation: fadeDown 0.5s 0.2s ease both;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Promo strip */
+.promo-strip {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 20px 0;
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.5s 0.3s ease both;
+}
+
+.promo-pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 7px 14px;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.82rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.promo-pill .icon { font-size: 1rem; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.97);
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.1),
+    0 32px 64px rgba(0,0,0,0.4),
+    0 0 80px rgba(147,51,234,0.08);
+  padding: 28px 24px;
+  width: min(520px, calc(100% - 32px));
+  margin: 20px auto 0;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.5s 0.35s ease both;
+}
+
+.card-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid #f0ebff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title::before {
+  content: '';
+  display: block;
+  width: 4px; height: 18px;
+  background: #9333ea;
+  border-radius: 2px;
+}
+
+/* Form */
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+  color: #1a1a2e;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.15s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #9333ea;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(147,51,234,0.1);
+}
+
+.field textarea { resize: vertical; }
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Required star */
+.req { color: #9333ea; }
+
+/* Submit button */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #9333ea, #7e22ce);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(147,51,234,0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+}
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(147,51,234,0.45);
+}
+
+.btn-submit:active:not(:disabled) { transform: translateY(0); }
+.btn-submit:disabled { opacity: 0.65; cursor: wait; }
+
+/* LINE button */
+.btn-line {
+  width: 100%;
+  padding: 12px;
+  background: #fff;
+  color: #06c755;
+  border: 1.5px solid #06c755;
+  border-radius: 14px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s;
+}
+
+.btn-line:hover { background: #f0fff4; }
+
+/* Status */
+.status {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  display: none;
+}
+
+.status.info { display: block; background: #eff6ff; color: #1d4ed8; }
+.status.success { display: block; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.status.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+.note-text {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.8rem;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* Success screen */
+.success-screen {
+  display: none;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.success-screen.show { display: block; }
+
+.success-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  animation: pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.success-screen h2 {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.success-screen p {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.voucher-box {
+  background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 0 0 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.voucher-box::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  background: rgba(233,69,96,0.2);
+  border-radius: 50%;
+}
+
+.voucher-label {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.voucher-code {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #f5a623;
+  letter-spacing: 0.05em;
+}
+
+.voucher-value {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* Footer */
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 24px;
+  color: rgba(255,255,255,0.25);
+  font-size: 0.75rem;
+}
+</style>
+</head>
+<body data-branch="glam">
+
+<div class="shop-hero">
+  <img src="https://drive.google.com/uc?id=1W967J9R29Bn-C79JngOdI2azvwJQYfB1" alt="Glam Studio Hair Salon" onerror="this.style.display='none'">
+  <div class="shop-hero-overlay"></div>
+</div>
+
+<div class="header">
+  <div class="brand-badge">
+    <div class="brand-dot"></div>
+    <span>Glam Studio Hair Salon</span>
+  </div>
+  <h1>ลงทะเบียน<br><em>รับส่วนลด ฿50</em></h1>
+  <p>สมัครสมาชิกฟรี รับสิทธิพิเศษทันที</p>
+</div>
+
+<div class="promo-strip">
+  <div class="promo-pill"><span class="icon">🎁</span> ส่วนลด ฿50 ทันที</div>
+  <div class="promo-pill"><span class="icon">⭐</span> สะสมแต้มทุกบิล</div>
+  <div class="promo-pill"><span class="icon">🎂</span> โปรวันเกิด</div>
+</div>
+
+<div class="card">
+  <div id="form-wrap">
+    <div class="card-title">กรอกข้อมูลสมาชิก</div>
+
+    <form id="register-form" novalidate>
+      <div class="field">
+        <label for="name">ชื่อ-นามสกุล <span class="req">*</span></label>
+        <input id="name" name="name" type="text" placeholder="กรอกชื่อ-นามสกุล" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">เบอร์โทรศัพท์ <span class="req">*</span></label>
+        <input id="phone" name="phone" type="tel" placeholder="08x-xxx-xxxx" inputmode="tel" autocomplete="tel" required>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="dob">วันเกิด</label>
+          <input id="dob" name="dob" type="date">
+        </div>
+        <div class="field">
+          <label for="gender">เพศ</label>
+          <select id="gender" name="gender">
+            <option value="หญิง">หญิง</option>
+            <option value="ชาย">ชาย</option>
+            <option value="อื่นๆ">อื่นๆ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">อีเมล</label>
+        <input id="email" name="email" type="email" placeholder="example@email.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="line-id">LINE ID</label>
+        <input id="line-id" name="lineId" type="text" placeholder="ถ้ามี" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="note">หมายเหตุ</label>
+        <textarea id="note" name="note" rows="2" placeholder="เช่น แพ้สีผม / ชอบช่างคนไหน"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">✨ รับส่วนลดลูกค้าใหม่ ฿50</button>
+
+      <a href="https://lin.ee/WI8E6bA" class="btn-line" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#06c755"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.070 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        เพิ่มเพื่อน LINE OA
+      </a>
+
+      <div id="status" class="status"></div>
+      <div class="note-text">หลังลงทะเบียน แจ้งเบอร์โทรกับหน้าร้านเพื่อใช้สิทธิ์ส่วนลด</div>
+    </form>
+  </div>
+
+  <div id="success-screen" class="success-screen">
+    <div class="success-icon">🎉</div>
+    <h2>ลงทะเบียนสำเร็จ!</h2>
+    <p>ยินดีต้อนรับสู่ Glam Studio Hair Salon<br>แจ้งเบอร์โทรกับทางร้านเพื่อรับส่วนลด</p>
+    <div class="voucher-box">
+      <div class="voucher-label">รหัสส่วนลดของคุณ</div>
+      <div class="voucher-code" id="voucher-display">NEW-XXXXX</div>
+      <div class="voucher-value">ลด ฿50 เมื่อใช้บริการที่ร้าน</div>
+    </div>
+    <a href="https://lin.ee/WI8E6bA" class="btn-line" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#06c755"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.630 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.070 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      เพิ่มเพื่อน LINE OA
+    </a>
+  </div>
+</div>
+
+<div class="footer">© Glam Studio Hair Salon · ระบบสมาชิกออนไลน์</div>
+
+<script>
+(function () {
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby1qHiamaN1sTzGd6H3m7qpvZwN_pp1CZRu__TUr_OoKlTwEssB-Xx_RkO3d0aJxvh2zQ/exec';
+  const BRANCH = { idx: 1, name: 'Glam Studio Hair Salon' };
+
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function cleanPhone(v) { return String(v || '').replace(/[^\d+]/g, '').trim(); }
+
+  function setStatus(msg, type) {
+    const el = document.getElementById('status');
+    el.textContent = msg;
+    el.className = 'status ' + (type || '');
+  }
+
+  function setBusy(b) {
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = b;
+    btn.textContent = b ? '⏳ กำลังบันทึก...' : '✨ รับส่วนลดลูกค้าใหม่ ฿50';
+  }
+
+  document.getElementById('register-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = cleanPhone(document.getElementById('phone').value);
+    if (!name || phone.length < 9) {
+      setStatus('กรุณากรอกชื่อและเบอร์โทรให้ถูกต้อง', 'error');
+      return;
+    }
+
+    const id = 'reg_' + uid();
+    const code = 'NEW-' + id.slice(-5).toUpperCase();
+
+    const payload = new URLSearchParams({
+      action: 'add', id,
+      createdAt: new Date().toISOString(),
+      branch: BRANCH.name, branchIdx: BRANCH.idx,
+      name, phone,
+      email: document.getElementById('email').value.trim(),
+      dob: document.getElementById('dob').value,
+      gender: document.getElementById('gender').value,
+      note: [
+        document.getElementById('note').value.trim(),
+        document.getElementById('line-id').value.trim() ? 'LINE ID: ' + document.getElementById('line-id').value.trim() : ''
+      ].filter(Boolean).join(' | '),
+      welcomeVoucherCode: code,
+      welcomeDiscountAmount: 50
+    });
+
+    try {
+      setBusy(true);
+      setStatus('กำลังบันทึกข้อมูล...', 'info');
+      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: payload });
+      document.getElementById('voucher-display').textContent = code;
+      document.getElementById('form-wrap').style.display = 'none';
+      document.getElementById('success-screen').classList.add('show');
+    } catch (err) {
+      setStatus('บันทึกไม่สำเร็จ กรุณาลองใหม่หรือแจ้งหน้าร้าน', 'error');
+    } finally {
+      setBusy(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>
